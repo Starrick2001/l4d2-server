@@ -1,0 +1,24 @@
+#!/bin/bash
+# Test stub for curl.
+#   POST (Steam API call): print $CURL_RESPONSE.
+#   GET with -o: write a fake .vpk, or with CURL_FAIL set write a partial file and exit 22.
+echo "$*" >> "$TEST_LOG/curl.log"
+out=""
+post=0
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -o) out="$2"; shift ;;
+        -X) [[ "$2" == "POST" ]] && post=1; shift ;;
+    esac
+    shift
+done
+
+if (( post )); then
+    printf '%s' "${CURL_RESPONSE:-}"
+    exit 0
+fi
+if [[ -n "${CURL_FAIL:-}" ]]; then
+    echo "PARTIAL" > "$out"
+    exit 22
+fi
+echo "VPKDATA" > "$out"

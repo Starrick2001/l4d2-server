@@ -1,0 +1,47 @@
+#!/bin/bash
+# Test stub for wget: serve fixtures by URL; no network.
+# WGET_FAIL: '|'-separated glob patterns; matching URLs fail with exit 4.
+out=""
+url=""
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -O) out="$2"; shift ;;
+        -qO-) out="-" ;;
+        -q) ;;
+        *) url="$1" ;;
+    esac
+    shift
+done
+echo "$url" >> "$TEST_LOG/wget.log"
+
+if [[ -n "${WGET_FAIL:-}" ]]; then
+    IFS='|' read -ra patterns <<< "$WGET_FAIL"
+    for pattern in "${patterns[@]}"; do
+        # shellcheck disable=SC2053  # glob match is intended
+        if [[ "$url" == $pattern ]]; then
+            echo "wget stub: simulated failure for $url" >&2
+            exit 4
+        fi
+    done
+fi
+
+src=""
+content=""
+case "$url" in
+    *mmsource-latest-linux)  content="mmsource-1.12.0-git9999-linux.tar.gz" ;;
+    *sourcemod-latest-linux) content="sourcemod-1.12.0-git9999-linux.tar.gz" ;;
+    *mmsource-*.tar.gz)      src="$FIXTURES/metamod.tar.gz" ;;
+    *sourcemod-*.tar.gz)     src="$FIXTURES/sourcemod.tar.gz" ;;
+    *l4dtoolz*)              src="$FIXTURES/l4dtoolz.tar.gz" ;;
+    *attachment.php*)        src="$FIXTURES/l4d_superversus.sp" ;;
+    *) echo "wget stub: unknown URL $url" >&2; exit 8 ;;
+esac
+
+write() {
+    if [[ -n "$content" ]]; then printf '%s\n' "$content"; else cat "$src"; fi
+}
+if [[ "$out" == "-" || -z "$out" ]]; then
+    write
+else
+    write > "$out"
+fi

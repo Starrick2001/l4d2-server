@@ -1,29 +1,28 @@
-version: "3.8"
-
 services:
-  # ubuntu:
-  #   image: ubuntu:latest
-  #   container_name: ubuntu_container
-  #   stdin_open: true
-  #   tty: true
-  #   command: /bin/bash
-  #   ports:
-  #     - "27016:27015/tcp"
-  #     - "27016:27015/udp"
-  #   volumes:
-  #     - .:/work
-
   l4d2_server:
     build: .
     container_name: l4d2_server
+    # Same port inside and outside so the server advertises the port players use.
     ports:
-      - "27016:27015/tcp"
-      - "27016:27015/udp"
-      - "27020:27020/tcp"
-      - "27020:27020/udp"
+      - "${SERVER_PORT:-27016}:${SERVER_PORT:-27015}/tcp"
+      - "${SERVER_PORT:-27016}:${SERVER_PORT:-27015}/udp"
+      - "${TV_PORT:-27020}:${TV_PORT:-27020}/tcp"
+      - "${TV_PORT:-27020}:${TV_PORT:-27020}/udp"
+    env_file:
+      - path: .env
+        required: false
     cpus: 1
     mem_limit: "1g"
     volumes:
-      - ./scripts:/work
+      - l4d2_data:/opt/steamcmd
+      - steamcmd_home:/home/steamcmd
+      - ./scripts:/work/scripts
+      - ./bundles:/work/bundles
+      - ./tests:/work/tests
     stdin_open: true
+    platform: linux/amd64
     tty: true
+
+volumes:
+  l4d2_data:
+  steamcmd_home:

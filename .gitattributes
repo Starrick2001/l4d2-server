@@ -1,0 +1,6 @@
+# Shell scripts run inside Linux (incl. Docker bind mounts from Windows): always LF.
+*.sh text eol=lf
+tests/stubs/* text eol=lf
+.env.example text eol=lf
+Dockerfile text eol=lf
+*.smx binary
