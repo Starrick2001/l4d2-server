@@ -1,0 +1,19 @@
+#!/bin/bash
+# Test stub for steamcmd: log the call and create a fake server install.
+echo "$*" >> "$TEST_LOG/steamcmd.log"
+echo "HOME=$HOME" >> "$TEST_LOG/steamcmd_env.log"
+[[ -n "${STEAMCMD_FAIL:-}" ]] && exit 1
+
+dir=""
+while [[ $# -gt 0 ]]; do
+    if [[ "$1" == "+force_install_dir" ]]; then
+        dir="$2"
+        shift
+    fi
+    shift
+done
+[[ -n "$dir" ]] || { echo "steamcmd stub: no +force_install_dir" >&2; exit 2; }
+
+mkdir -p "$dir/left4dead2/cfg"
+cp "$(dirname "${BASH_SOURCE[0]}")/srcds_run" "$dir/srcds_run"
+chmod +x "$dir/srcds_run"

@@ -1,0 +1,8 @@
+#!/bin/bash
+# Test stub for runuser: log the call, then run the command as the current user.
+echo "$*" >> "$TEST_LOG/runuser.log"
+while [[ $# -gt 0 && "$1" != "--" ]]; do
+    shift
+done
+shift
+exec "$@"

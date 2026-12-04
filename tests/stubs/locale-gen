@@ -1,0 +1,3 @@
+#!/bin/bash
+# Test stub: log the call.
+echo "$*" >> "$TEST_LOG/locale-gen.log"

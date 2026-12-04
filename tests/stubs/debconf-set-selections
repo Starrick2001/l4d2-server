@@ -1,0 +1,4 @@
+#!/bin/bash
+# Test stub: log the call and drain stdin.
+echo "$*" >> "$TEST_LOG/debconf-set-selections.log"
+cat > /dev/null

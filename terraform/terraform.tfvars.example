@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and adjust.
+region              = "sgp"
+plan                = "vc2-1c-1gb"
+os_name             = "Ubuntu 24.04 LTS x64"
+hostname            = "l4d2-server"
+ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+admin_cidr          = "0.0.0.0/0" # tighten to "<your-ip>/32"

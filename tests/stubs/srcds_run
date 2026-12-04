@@ -1,0 +1,4 @@
+#!/bin/bash
+# Test stub for srcds_run: record how the server was launched.
+echo "$*" > "$TEST_LOG/srcds_run.log"
+echo "$PWD" > "$TEST_LOG/srcds_run_cwd.log"
